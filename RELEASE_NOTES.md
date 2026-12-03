@@ -1,4 +1,4 @@
-## Dat-Gar Scan v1.9.9.9
+## Dat-Gar Scan v2.0
 
 ### Wrapped 2026
 
@@ -10,6 +10,12 @@
 
 - Nuevo: la app avisa cuando estás en línea, para el contador de
   usuarios en la app.
+
+### Banner propio
+
+- Nuevo: al tocar el banner propio ahora puedes ir a la Tienda, a una
+  página web, a un manga o a una sección de la app (como Mi Wrapped),
+  según se elija desde el panel admin.
 
 ## Dat-Gar Scan v1.9.9.4
 
