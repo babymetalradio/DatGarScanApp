@@ -121,11 +121,37 @@ object BannerPropioHelper {
 
     private fun abrirDestino(activity: Activity, link: String?) {
         try {
-            if (!link.isNullOrBlank()) {
-                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
-            } else {
+            if (link.isNullOrBlank()) {
                 activity.startActivity(com.datgarscan.app.tienda.TiendaActivity.crearIntent(activity))
+                return
             }
+            if (link.startsWith("app://")) {
+                val destino = link.removePrefix("app://")
+                when {
+                    destino == "tienda" -> activity.startActivity(com.datgarscan.app.tienda.TiendaActivity.crearIntent(activity))
+                    destino == "wrapped" -> activity.startActivity(com.datgarscan.app.wrapped.WrappedActivity.crearIntent(activity))
+                    destino == "perfil" -> activity.startActivity(com.datgarscan.app.perfil.PerfilActivity.crearIntent(activity))
+                    destino == "favoritos" -> activity.startActivity(com.datgarscan.app.favoritos.FavoritosActivity.crearIntent(activity))
+                    destino == "historial" -> activity.startActivity(com.datgarscan.app.historial.HistorialActivity.crearIntent(activity))
+                    destino == "descargas" -> activity.startActivity(com.datgarscan.app.descargas.DescargasActivity.crearIntent(activity))
+                    destino == "inicio" -> {
+                        val intent = Intent(activity, com.datgarscan.app.MainActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                        activity.startActivity(intent)
+                    }
+                    destino.startsWith("manga/") -> {
+                        val slug = destino.removePrefix("manga/")
+                        if (slug.isNotBlank()) {
+                            activity.startActivity(com.datgarscan.app.detalle.SerieDetalleActivity.crearIntent(activity, slug))
+                        } else {
+                            activity.startActivity(com.datgarscan.app.tienda.TiendaActivity.crearIntent(activity))
+                        }
+                    }
+                    else -> activity.startActivity(com.datgarscan.app.tienda.TiendaActivity.crearIntent(activity))
+                }
+                return
+            }
+            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
         } catch (_: Throwable) {
             try {
                 activity.startActivity(Intent(activity, com.datgarscan.app.tienda.TiendaActivity::class.java))
