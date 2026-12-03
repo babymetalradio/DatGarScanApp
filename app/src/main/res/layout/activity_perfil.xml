@@ -530,6 +530,47 @@
 
             </LinearLayout>
 
+            <!-- Mi Wrapped (solo visible cuando el servidor lo tiene prendido) -->
+            <LinearLayout
+                android:id="@+id/btnWrapped"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="10dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="16dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_fila_perfil"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✨"
+                    android:textColor="@color/accent2"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="14dp" />
+
+                <TextView
+                    android:id="@+id/tvTextoWrapped"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Mi Wrapped"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="@color/muted"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
             <!-- Filas de menú estilo promo -->
             <LinearLayout
                 android:id="@+id/btnFavoritos"

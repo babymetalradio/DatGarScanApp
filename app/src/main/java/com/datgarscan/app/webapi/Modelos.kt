@@ -1,5 +1,7 @@
 package com.datgarscan.app.webapi
 
+import com.google.gson.annotations.SerializedName
+
 data class MangaResumen(
     val id: Int,
     val slug: String,
@@ -212,4 +214,42 @@ data class ReporteRequest(
     val asunto: String,
     val manga: String = "",
     val reporte: String
+)
+
+// ---------- Wrapped personal (api/wrapped.php) ----------
+
+/** Config del año. El JSON usa "año" como clave. */
+data class WrappedConfig(
+    @SerializedName("año") val anio: Int = 0,
+    val activo_app: Int = 0,
+    val activo_web: Int = 0
+)
+
+data class WrappedMangaMasLeido(
+    val manga_id: Int,
+    val title: String,
+    val cover_url: String?,
+    /** null cuando viene del fallback de reading_history (manga más reciente). */
+    val capitulos: Int? = null
+)
+
+data class WrappedStats(
+    val mangas_leidos: Int = 0,
+    val capitulos_leidos: Int = 0,
+    /** true si el conteo de capítulos puede estar incompleto (ver capitulos_nota). */
+    val capitulos_parcial: Boolean = false,
+    val capitulos_nota: String? = null,
+    val dias_leyendo: Int = 0,
+    val mejor_racha: Int = 0,
+    val manga_mas_leido: WrappedMangaMasLeido? = null,
+    val garritas_saldo: Int = 0
+)
+
+data class WrappedResponse(
+    val success: Boolean,
+    val activo: Boolean = false,
+    @SerializedName("año") val anio: Int = 0,
+    val config: WrappedConfig? = null,
+    val stats: WrappedStats? = null,
+    val message: String? = null
 )

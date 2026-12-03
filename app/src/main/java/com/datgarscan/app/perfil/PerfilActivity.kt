@@ -17,6 +17,8 @@ import com.datgarscan.app.ads.UnityAdsManager
 import com.datgarscan.app.databinding.ActivityPerfilBinding
 import com.datgarscan.app.rachas.RachaManager
 import com.datgarscan.app.webapi.ErroresRed
+import com.datgarscan.app.wrapped.WrappedActivity
+import com.datgarscan.app.wrapped.WrappedManager
 import com.datgarscan.app.webapi.PerfilData
 import com.datgarscan.app.webapi.RachaEstado
 import com.datgarscan.app.webapi.SesionManager
@@ -58,6 +60,9 @@ class PerfilActivity : BaseActivity() {
         binding.btnDescargas.setOnClickListener {
             startActivity(com.datgarscan.app.descargas.DescargasActivity.crearIntent(this))
         }
+        binding.btnWrapped.setOnClickListener {
+            startActivity(WrappedActivity.crearIntent(this))
+        }
 
         binding.btnCerrarSesion.setOnClickListener { confirmarCerrarSesion() }
 
@@ -97,7 +102,25 @@ class PerfilActivity : BaseActivity() {
         super.onResume()
         cargarPerfil()
         cargarRacha()
+        verificarWrapped()
         com.datgarscan.app.ads.AnunciosManager.ocultarBannersSiCorresponde(this, binding.bannerPerfil)
+    }
+
+    /**
+     * La entrada al Wrapped solo se muestra cuando el servidor lo tiene
+     * prendido (activo_app en el panel admin). Si el endpoint aún no está
+     * en el servidor o responde activo=false, la fila queda oculta.
+     */
+    private fun verificarWrapped() {
+        lifecycleScope.launch {
+            val respuesta = WrappedManager.obtenerWrapped()
+            if (respuesta.success && respuesta.activo) {
+                binding.tvTextoWrapped.text = "Mi Wrapped ${respuesta.anio}"
+                binding.btnWrapped.visibility = View.VISIBLE
+            } else {
+                binding.btnWrapped.visibility = View.GONE
+            }
+        }
     }
 
     private fun cargarPerfil() {

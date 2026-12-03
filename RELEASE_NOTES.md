@@ -1,3 +1,16 @@
+## Dat-Gar Scan v1.9.9.9
+
+### Wrapped 2026
+
+- Nuevo: "Mi Wrapped" en Mi Perfil: tu resumen del año (mangas leídos,
+  capítulos, días leyendo, mejor racha, manga más leído y garritas).
+  Solo aparece cuando se prende desde el panel admin.
+
+### Usuarios activos
+
+- Nuevo: la app avisa cuando estás en línea, para el contador de
+  usuarios en la app.
+
 ## Dat-Gar Scan v1.9.9.4
 
 ### Anuncios

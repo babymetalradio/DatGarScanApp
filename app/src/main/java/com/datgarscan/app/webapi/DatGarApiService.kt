@@ -93,4 +93,12 @@ interface DatGarApiService {
 
     @POST("api/reporte.php")
     suspend fun enviarReporte(@Body req: ReporteRequest): RespuestaSimple
+
+    /**
+     * Wrapped personal del año. Sin parámetro: el servidor usa el año actual.
+     * Responde activo=false cuando el Wrapped del año está apagado en el
+     * panel (o aún no existe); en ese caso la app no muestra el Wrapped.
+     */
+    @GET("api/wrapped.php")
+    suspend fun obtenerWrapped(): WrappedResponse
 }
